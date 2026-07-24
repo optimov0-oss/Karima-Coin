@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Karima Coin — $KARIM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#181310;
+    --paper:#12100e;
+    --gold:#e8b23a;
+    --gold-light:#ffe9a8;
+    --clay:#7a2e14;
+    --clay-light:#a8532d;
+    --cream:#f3ead6;
+    --line:rgba(232,178,58,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    color:var(--gold-light);
+    margin:0;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(18,16,14,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:20px;color:var(--gold-light);}
+  .brand img{width:32px;height:32px;border-radius:50%;}
+  nav ul{list-style:none;display:flex;gap:32px;margin:0;padding:0;font-size:14px;letter-spacing:0.02em;}
+  nav a{text-decoration:none;color:var(--cream);opacity:0.75;transition:opacity .2s;}
+  nav a:hover{opacity:1;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:100px 0 90px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-320px;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;
+    background:radial-gradient(circle, rgba(232,178,58,0.16) 0%, rgba(232,178,58,0) 65%);
+    z-index:0;
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--line);
+    padding:6px 14px;border-radius:999px;margin-bottom:28px;
+  }
+  .hero img.coin{
+    width:180px;height:180px;
+    margin:0 auto 36px;
+    display:block;
+    filter:drop-shadow(0 20px 60px rgba(232,178,58,0.35));
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-14px);}
+  }
+  .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;max-width:800px;margin:0 auto;}
+  .hero h1 em{font-style:italic;color:var(--clay-light);}
+  .hero p.sub{
+    max-width:520px;margin:22px auto 0;
+    color:rgba(243,234,214,0.7);font-size:17px;
+  }
+  .cta-row{margin-top:38px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:999px;
+    font-size:14px;font-weight:600;letter-spacing:0.01em;
+    text-decoration:none;transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#241a06;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,178,58,0.3);}
+  .btn-ghost{border:1px solid var(--line);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold);}
+
+  .ticker-tag{
+    font-family:'Fraunces',serif;font-style:italic;
+    color:var(--gold);font-size:15px;margin-top:18px;letter-spacing:0.02em;
+  }
+
+  /* SECTION SHARED */
+  section{padding:90px 0;border-top:1px solid var(--line);}
+  .kicker{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--clay-light);margin-bottom:14px;}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,40px);}
+  .section-head p{color:rgba(243,234,214,0.65);margin-top:14px;font-size:16px;}
+
+  /* MISSION */
+  .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .mission-visual{
+    position:relative;aspect-ratio:1;border-radius:24px;
+    background:radial-gradient(circle at 30% 25%, rgba(232,178,58,0.14), transparent 60%),
+               linear-gradient(160deg, #201a12, #14110d);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mission-visual .heart{width:120px;height:120px;fill:var(--clay);}
+  .mission-copy p{color:rgba(243,234,214,0.75);font-size:16px;margin-bottom:18px;}
+  .stat-row{display:flex;gap:36px;margin-top:32px;}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--gold-light);}
+  .stat span{font-size:12px;color:rgba(243,234,214,0.55);letter-spacing:0.04em;text-transform:uppercase;}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .step{
+    border:1px solid var(--line);border-radius:18px;padding:32px 26px;
+    background:rgba(232,178,58,0.03);
+  }
+  .step .num{font-family:'Fraunces',serif;font-size:34px;color:var(--clay-light);margin-bottom:16px;display:block;}
+  .step h3{font-size:19px;margin-bottom:10px;color:var(--cream);}
+  .step p{color:rgba(243,234,214,0.6);font-size:14.5px;margin:0;}
+
+  /* TRANSPARENCY */
+  .wallet-card{
+    border:1px solid var(--line);border-radius:20px;
+    padding:38px;
+    background:linear-gradient(160deg, rgba(232,178,58,0.06), transparent);
+    display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  }
+  .wallet-label{font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:8px;}
+  .wallet-address{
+    font-family:monospace;font-size:15px;color:var(--cream);
+    background:rgba(0,0,0,0.3);padding:12px 18px;border-radius:10px;
+    border:1px solid var(--line);word-break:break-all;
+  }
+  .copy-btn{
+    background:transparent;border:1px solid var(--gold);color:var(--gold-light);
+    padding:10px 18px;border-radius:999px;font-size:13px;cursor:pointer;
+    font-family:'Inter',sans-serif;transition:background .2s;
+  }
+  .copy-btn:hover{background:rgba(232,178,58,0.12);}
+
+  .disclaimer{
+    margin-top:32px;font-size:13px;color:rgba(243,234,214,0.45);
+    border-left:2px solid var(--clay-light);padding-left:16px;
+  }
+
+  /* FOOTER */
+  footer{padding:48px 0;text-align:center;border-top:1px solid var(--line);}
+  footer p{font-size:13px;color:rgba(243,234,214,0.4);}
+
+  @media(max-width:760px){
+    nav ul{display:none;}
+    .mission-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .wallet-card{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><img src="karima_logo.png" alt="Karima Coin logo">Karima Coin</div>
+    <ul>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#transparency">Transparency</a></li>
+      <li><a href="https://t.me/KarimaCoin" target="_blank" rel="noopener">Telegram</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Solana · $KARIM</span>
+    <img class="coin" src="karima_logo.png" alt="Karima Coin">
+    <h1>A meme coin with <em>a heart.</em></h1>
+    <p class="sub">Karima Coin turns everyday trading into everyday giving. Every launch, every trade, every holder — part of something kinder than the usual crypto story.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#" target="_blank">View on Pump.fun</a>
+      <a class="btn btn-ghost" href="https://t.me/KarimaCoin" target="_blank" rel="noopener">Join Telegram</a>
+      <a class="btn btn-ghost" href="#transparency">See the wallet</a>
+    </div>
+    <div class="ticker-tag">$KARIM · built on Solana</div>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="wrap mission-grid">
+    <div class="mission-visual">
+      <svg class="heart" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 82 C15 58, 2 38, 2 22 C2 8, 14 -2, 28 -2 C40 -2, 48 6, 50 16 C52 6, 60 -2, 72 -2 C86 -2, 98 8, 98 22 C98 38, 85 58, 50 82 Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="mission-copy">
+      <div class="kicker">The mission</div>
+      <h2>Kindness, tokenized.</h2>
+      <p>Most meme coins exist for the chart. Karima Coin exists for the people behind it. A share of activity around $KARIM is set aside and sent to real causes — no middlemen, no hidden cut, no promises we can't show proof of.</p>
+      <p>This isn't a charity disguised as a coin, and it isn't a coin disguised as a charity. It's an experiment: can a community built around giving hold together as well as one built around hype?</p>
+      <div class="stat-row">
+        <div class="stat"><b>1B</b><span>Total supply</span></div>
+        <div class="stat"><b>100%</b><span>Fair launch, no presale</span></div>
+        <div class="stat"><b>Public</b><span>Wallet, always visible</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Getting involved</div>
+      <h2>How it works</h2>
+      <p>Three steps, five minutes, no technical background required.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Get a wallet</h3>
+        <p>Install Phantom, create a new wallet, and keep your recovery phrase somewhere safe and offline.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Add a little SOL</h3>
+        <p>Fund your wallet with Solana from any major exchange — enough to cover your position and network fees.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Find $KARIM</h3>
+        <p>Search the contract address on Pump.fun, review it yourself, and join if it feels right to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transparency">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Radical transparency</div>
+      <h2>Follow the money — literally.</h2>
+      <p>Every wallet involved in Karima Coin is public. Anyone can verify what comes in and where it goes.</p>
+    </div>
+    <div class="wallet-card">
+      <div>
+        <div class="wallet-label">Community &amp; giving wallet</div>
+        <div class="wallet-address" id="wallet-addr">Add your public Solana wallet address here</div>
+      </div>
+      <button class="copy-btn" onclick="
+        const t=document.getElementById('wallet-addr').innerText;
+        navigator.clipboard.writeText(t);
+        this.innerText='Copied';
+        setTimeout(()=>this.innerText='Copy address',1200);
+      ">Copy address</button>
+    </div>
+    <p class="disclaimer">
+      Karima Coin is a highly speculative digital asset, not a registered charity or financial product. Nothing on this page is financial advice. Cryptocurrencies are volatile and can lose all value — never invest more than you can afford to lose, and always verify contract addresses yourself before trading.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>$KARIM · Built on Solana · Made with intention, not hype.</p>
+    <p><a href="https://t.me/KarimaCoin" target="_blank" rel="noopener" style="color:var(--gold-light);text-decoration:none;">Join the Telegram →</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
